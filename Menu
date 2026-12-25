@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مطعم وحواوشي الشبراوي — المنيو</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fbf4e9; --card:#fffdf8; --ink:#241a14; --muted:#8a7666;
+    --brand:#b23a1e; --brand2:#e0672f; --green:#1f7a5a; --line:#e6d8c6;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;padding-bottom:96px}
+  .wrap{max-width:560px;margin:0 auto}
+  .hero{position:relative;background:linear-gradient(160deg,#2a1510 0%,#4a2114 45%,#7a2f16 100%);color:#fff;padding:34px 22px 26px;border-radius:0 0 26px 26px;overflow:hidden}
+  .hero:after{content:"";position:absolute;inset:auto -30% -60% -30%;height:170px;background:radial-gradient(ellipse at center,rgba(224,103,47,.55),transparent 70%)}
+  .badge{position:absolute;top:16px;left:16px;background:#fff;color:var(--brand);font-size:11px;font-weight:700;padding:5px 10px;border-radius:999px}
+  .logo{width:56px;height:56px;border-radius:16px;background:var(--brand2);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:28px;margin-bottom:12px;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+  .kicker{font-size:13px;color:#f3c9a6;letter-spacing:.5px}
+  h1{margin:2px 0 6px;font-size:33px;line-height:1.15;font-weight:900}
+  .sub{color:#f0d9c4;font-size:14px;margin:0 0 14px}
+  .meta{font-size:12.5px;color:#d9b79c;border-top:1px solid rgba(255,255,255,.15);padding-top:10px;margin-top:12px;position:relative;z-index:2}
+  .note{text-align:center;color:var(--muted);font-size:12.5px;padding:14px 22px 0;line-height:1.7}
+  section{margin:22px 16px 0}
+  .sechead{display:flex;align-items:baseline;justify-content:space-between;margin:0 4px 10px}
+  .sechead h2{margin:0;font-size:22px;font-weight:900}
+  .sechead span{color:var(--muted);font-size:12px}
+  .items{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+  .item{display:flex;align-items:center;gap:10px;padding:12px 12px 12px 14px;border-bottom:1px dashed var(--line)}
+  .item:last-child{border-bottom:0}
+  .body{flex:1;min-width:0}
+  .name{font-weight:700;font-size:15.5px}
+  .desc{color:var(--muted);font-size:12.5px;margin-top:2px}
+  .price{font-weight:900;font-size:16px;color:var(--brand);white-space:nowrap}
+  .price i{font-style:normal;font-size:11px;font-weight:700;margin-inline-start:2px}
+  .add{flex:0 0 40px;height:40px;border-radius:12px;border:1.5px solid var(--brand);background:#fff;color:var(--brand);font-size:22px;font-weight:700;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;font-family:inherit}
+  .add.on{background:var(--brand);color:#fff}
+  .qty{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+  .qbtn{width:32px;height:32px;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-size:17px;font-weight:700;font-family:inherit;cursor:pointer}
+  .qnum{min-width:20px;text-align:center;font-weight:900;font-size:15px}
+  .bar{position:fixed;left:0;right:0;bottom:0;padding:10px 14px 14px;background:linear-gradient(180deg,rgba(251,244,233,0) 0%,var(--bg) 35%);display:none}
+  .bar.on{display:block}
+  .barbtn{max-width:532px;margin:0 auto;background:var(--green);color:#fff;border:0;width:100%;padding:15px 16px;border-radius:16px;font-family:inherit;font-size:16.5px;font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 10px 24px rgba(31,122,90,.32);cursor:pointer}
+  .barbtn .t{opacity:.95;font-size:14px;font-weight:700}
+  .foot{text-align:center;color:var(--muted);font-size:12px;padding:26px 22px 0;line-height:1.9}
+  .foot b{color:var(--ink)}
+  .tiny{text-align:center;color:#b3a293;font-size:10.5px;padding:10px 22px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="badge">منيو تجريبي</div>
+    <div class="logo">ش</div>
+    <div class="kicker">مطعم وحواوشي</div>
+    <h1>الشبراوي</h1>
+    <p class="sub">مشويات على الفحم وحواوشي وطواجن</p>
+    <div class="meta">شارع شبرا، شبرا الخيمة &nbsp;•&nbsp; يوميًا من ١٢ الظهر لـ٢ بعد نص الليل</div>
+  </div>
+
+  <div class="note">دوس + على أي صنف، ولما تخلص اضغط الزرار الأخضر تحت — هيتبعت الطلب كله على واتساب المطعم.</div>
+
+  <div id="menu"></div>
+
+  <div class="foot"><b>الأسعار بتتحدث في دقيقة.</b><br>المطعم والأصناف والأسعار افتراضية — ده نموذج تجريبي.</div>
+  <div class="tiny">نموذج منيو إلكتروني</div>
+</div>
+
+<div class="bar" id="bar">
+  <button class="barbtn" id="send">
+    <span id="barTotal">0 ج</span>
+    <span id="barCount">اطلب على واتساب</span>
+  </button>
+</div>
+
+<script>
+var PHONE = "201281723411";
+
+var MENU = [
+  ["المشويات", [
+    ["كباب ضاني","سيخ ١٥٠ جم، على الفحم",150],
+    ["كفتة مشوية","سيخ ١٥٠ جم، تتبيلة بلدي",100],
+    ["شيش طاووق","سيخ ١٣٥ جم، متبل زبادي",85],
+    ["ريش ضاني","بالكيلو",1150],
+    ["فرخة مشوية","فرخة كاملة مع خبز وسلطة",220]
+  ]],
+  ["الطواجن", [
+    ["طاجن بامية باللحمة","مع أرز",220],
+    ["طاجن ملوخية","سادة أو بالفراخ",140],
+    ["طاجن عكاوي","مع أرز",220],
+    ["طاجن بطاطس باللحمة","مع أرز",205]
+  ]],
+  ["الحواوشي والساندوتشات", [
+    ["حواوشي سادة","لحمة مفرومة بالخضار",95],
+    ["حواوشي بالجبنة","موتزاريلا ورومي",110],
+    ["ساندوتش كفتة","عيش بلدي وسلطة",75],
+    ["ساندوتش كبدة","إسكندراني",70],
+    ["ساندوتش شيش","مع طحينة",70]
+  ]],
+  ["المقبلات", [
+    ["طحينة","طبق صغير",25],
+    ["سلطة خضرا","طبق",30],
+    ["بابا غنوج","طبق صغير",40]
+  ]],
+  ["المشروبات", [
+    ["مياه","٦٠٠ مل",15],
+    ["بيبسي","علبة",25],
+    ["شاي","كوباية",20]
+  ]]
+];
+
+var cart = {};
+
+function money(n){ return n.toLocaleString("en-US") + " ج"; }
+
+function build(){
+  var host = document.getElementById("menu");
+  var html = "";
+  MENU.forEach(function(sec, si){
+    var name = sec[0], items = sec[1];
+    html += '<section><div class="sechead"><h2>' + name + '</h2><span>' + items.length + ' أصناف</span></div><div class="items">';
+    items.forEach(function(it, ii){
+      var id = si + "-" + ii;
+      html += '<div class="item" data-id="' + id + '">'
+        + '<div class="body"><div class="name">' + it[0] + '</div><div class="desc">' + it[1] + '</div></div>'
+        + '<div class="price">' + it[2] + '<i>ج</i></div>'
+        + '<div class="ctl" data-ctl="' + id + '"></div>'
+        + '</div>';
+    });
+    html += '</div></section>';
+  });
+  host.innerHTML = html;
+  paint();
+}
+
+function paint(){
+  document.querySelectorAll('[data-ctl]').forEach(function(slot){
+    var id = slot.getAttribute('data-ctl');
+    var q = cart[id] || 0;
+    if(q === 0){
+      slot.innerHTML = '<button class="add" data-add="' + id + '">+</button>';
+    } else {
+      slot.innerHTML = '<div class="qty"><button class="qbtn" data-minus="' + id + '">−</button>'
+        + '<span class="qnum">' + q + '</span>'
+        + '<button class="qbtn" data-plus="' + id + '">+</button></div>';
+    }
+  });
+  var count = 0, total = 0;
+  Object.keys(cart).forEach(function(id){
+    var q = cart[id]; if(!q) return;
+    count += q;
+    total += q * priceOf(id);
+  });
+  var bar = document.getElementById("bar");
+  if(count === 0){
+    bar.classList.remove("on");
+  } else {
+    bar.classList.add("on");
+    document.getElementById("barTotal").textContent = money(total);
+    document.getElementById("barCount").textContent = count + (count === 1 ? " صنف — اطلب على واتساب" : " أصناف — اطلب على واتساب");
+  }
+}
+
+function itemOf(id){
+  var p = id.split("-");
+  return MENU[+p[0]][1][+p[1]];
+}
+function priceOf(id){ return itemOf(id)[2]; }
+
+function orderText(){
+  var lines = ["طلب من منيو الشبراوي:", ""];
+  var total = 0, n = 0;
+  Object.keys(cart).forEach(function(id){
+    var q = cart[id]; if(!q) return;
+    var it = itemOf(id);
+    var sub = q * it[2];
+    total += sub; n += q;
+    lines.push("• " + q + " × " + it[0] + " = " + sub + " ج");
+  });
+  lines.push("");
+  lines.push("عدد الأصناف: " + n);
+  lines.push("الإجمالي: " + total + " ج");
+  return lines.join("\n");
+}
+
+document.addEventListener("click", function(e){
+  var t = e.target;
+  if(t.dataset.add){ cart[t.dataset.add] = 1; paint(); return; }
+  if(t.dataset.plus){ cart[t.dataset.plus] = (cart[t.dataset.plus]||0) + 1; paint(); return; }
+  if(t.dataset.minus){
+    var id = t.dataset.minus;
+    cart[id] = (cart[id]||0) - 1;
+    if(cart[id] <= 0) delete cart[id];
+    paint(); return;
+  }
+  if(t.closest("#send")){
+    if(Object.keys(cart).length === 0) return;
+    var url = "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(orderText());
+    window.open(url, "_blank");
+  }
+});
+
+build();
+</script>
+</body>
+</html>
